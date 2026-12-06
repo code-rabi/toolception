@@ -36,3 +36,44 @@ describe("dependency tree", () => {
     ).toMatch(/^2\./);
   });
 });
+
+/** The parts of `package.json` that decide who installs which package. */
+interface Manifest {
+  readonly dependencies?: Record<string, string>;
+  readonly peerDependencies?: Record<string, string>;
+  readonly peerDependenciesMeta?: Record<string, unknown>;
+  readonly devDependencies?: Record<string, string>;
+}
+
+const manifest = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8")
+) as Manifest;
+
+/**
+ * Packages whose instances or types cross toolception's public API
+ * (`McpServer`, the Fastify `app`, Zod schemas), so the app owns the install
+ * and toolception only declares a range it works with.
+ */
+const SHARED_PEERS: readonly string[] = [
+  "@modelcontextprotocol/server",
+  "@modelcontextprotocol/node",
+  "fastify",
+  "zod",
+];
+
+describe("package manifest", () => {
+  it.each(SHARED_PEERS)("declares %s as a required peer, not a dependency", (name) => {
+    expect(manifest.peerDependencies?.[name]).toMatch(/^\^\d+\.\d+\.\d+$/);
+    expect(manifest.dependencies?.[name]).toBeUndefined();
+    expect(manifest.peerDependenciesMeta?.[name]).toBeUndefined();
+  });
+
+  it.each(SHARED_PEERS)("installs %s as a dev dependency for build and tests", (name) => {
+    expect(manifest.devDependencies?.[name]).toBe(manifest.peerDependencies?.[name]);
+  });
+
+  it("keeps @fastify/cors, an internal plugin, as a regular dependency", () => {
+    expect(manifest.dependencies?.["@fastify/cors"]).toBeTruthy();
+    expect(manifest.peerDependencies?.["@fastify/cors"]).toBeUndefined();
+  });
+});

@@ -4,6 +4,13 @@ All notable changes to `toolception` are listed here. Versions follow [semver](h
 
 Releases before 0.7.0 are described in [GitHub Releases](https://github.com/code-rabi/toolception/releases).
 
+## [Unreleased]
+
+### Breaking
+
+- `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` move from `dependencies` to required `peerDependencies`, so your app controls their versions and shares one copy of each with toolception instead of getting a second copy when ranges drift. They stay in `devDependencies` for toolception's own build and tests. `@fastify/cors` remains a regular dependency.
+  - **Migration:** install them in your app: `npm i @modelcontextprotocol/server @modelcontextprotocol/node fastify zod`. npm 7+ and pnpm 8+ install missing peers automatically, but Yarn and `--legacy-peer-deps` do not, and a version outside the peer ranges (`@modelcontextprotocol/server` ^2.4.0, `@modelcontextprotocol/node` ^2.1.2, `fastify` ^5.12.5, `zod` ^4.6.7) now warns or fails to install. Fastify is not optional: toolception imports it as soon as `toolception` is imported.
+
 ## [0.9.0]
 
 ### Breaking
