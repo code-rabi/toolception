@@ -36,3 +36,38 @@ describe("dependency tree", () => {
     ).toMatch(/^2\./);
   });
 });
+
+/**
+ * These packages carry state that must be shared with the app (`McpServer`
+ * instances, the Fastify `app`, Zod schemas), so the app owns the install and
+ * toolception only declares a range it works with.
+ */
+interface Manifest {
+  readonly dependencies?: Record<string, string>;
+  readonly peerDependencies?: Record<string, string>;
+  readonly peerDependenciesMeta?: Record<string, unknown>;
+  readonly devDependencies?: Record<string, string>;
+}
+
+const manifest = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8")
+) as Manifest;
+
+const SHARED_PEERS = [
+  "@modelcontextprotocol/server",
+  "@modelcontextprotocol/node",
+  "fastify",
+  "zod",
+];
+
+describe("package manifest", () => {
+  it.each(SHARED_PEERS)("declares %s as a required peer, not a dependency", (name) => {
+    expect(manifest.peerDependencies?.[name]).toBeTruthy();
+    expect(manifest.dependencies?.[name]).toBeUndefined();
+    expect(manifest.peerDependenciesMeta?.[name]).toBeUndefined();
+  });
+
+  it.each(SHARED_PEERS)("installs %s as a dev dependency for build and tests", (name) => {
+    expect(manifest.devDependencies?.[name]).toBe(manifest.peerDependencies?.[name]);
+  });
+});

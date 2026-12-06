@@ -79,10 +79,10 @@ Toolception addresses this by grouping tools into toolsets and letting you expos
 ### Step 1: Install
 
 ```bash
-npm i toolception @modelcontextprotocol/server zod
+npm i toolception @modelcontextprotocol/server @modelcontextprotocol/node fastify zod
 ```
 
-Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. Install the same versions toolception depends on, so your app and toolception share one copy of each. Toolception needs Node.js 25.3.0 or later.
+Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ installs missing peers automatically, but list them in your own `package.json`). Toolception needs Node.js 25.3.0 or later.
 
 ### Step 2: Import Toolception
 
@@ -219,10 +219,10 @@ Use `createPermissionBasedMcpServer` when you need to enforce client-specific to
 ### Step 1: Install
 
 ```bash
-npm i toolception @modelcontextprotocol/server zod
+npm i toolception @modelcontextprotocol/server @modelcontextprotocol/node fastify zod
 ```
 
-Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. Install the same versions toolception depends on, so your app and toolception share one copy of each.
+Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception.
 
 ### Step 2: Import Toolception
 
