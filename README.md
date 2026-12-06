@@ -82,7 +82,7 @@ Toolception addresses this by grouping tools into toolsets and letting you expos
 npm i toolception @modelcontextprotocol/server @modelcontextprotocol/node fastify zod
 ```
 
-Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ and pnpm install missing peers automatically, Yarn and `--legacy-peer-deps` do not; list them in your own `package.json` either way). Toolception needs Node.js 25.3.0 or later.
+Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ and pnpm 8+ install missing peers automatically, Yarn and `--legacy-peer-deps` do not; list them in your own `package.json` either way). Toolception needs Node.js 25.3.0 or later.
 
 ### Step 2: Import Toolception
 
@@ -222,7 +222,7 @@ Use `createPermissionBasedMcpServer` when you need to enforce client-specific to
 npm i toolception @modelcontextprotocol/server @modelcontextprotocol/node fastify zod
 ```
 
-Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception.
+Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ and pnpm 8+ install missing peers automatically, Yarn and `--legacy-peer-deps` do not).
 
 ### Step 2: Import Toolception
 
