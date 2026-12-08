@@ -4,12 +4,20 @@ All notable changes to `toolception` are listed here. Versions follow [semver](h
 
 Releases before 0.7.0 are described in [GitHub Releases](https://github.com/code-rabi/toolception/releases).
 
-## [Unreleased]
+## [0.10.0]
 
 ### Breaking
 
 - `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` move from `dependencies` to required `peerDependencies`, so your app controls their versions and shares one copy of each with toolception instead of getting a second copy when ranges drift. They stay in `devDependencies` for toolception's own build and tests. `@fastify/cors` remains a regular dependency.
   - **Migration:** install them in your app: `npm i @modelcontextprotocol/server @modelcontextprotocol/node fastify zod`. npm 7+ and pnpm 8+ install missing peers automatically, but Yarn and `--legacy-peer-deps` do not, and a version outside the peer ranges (`@modelcontextprotocol/server` ^2.4.0, `@modelcontextprotocol/node` ^2.1.2, `fastify` ^5.12.5, `zod` ^4.6.7) now warns or fails to install. Fastify is not optional: toolception imports it as soon as `toolception` is imported.
+
+### Fixed
+
+- Dependency advisory: `cross-spawn` moves to 7.1.2 in the lockfile, which clears the critical audit finding. It is a dev-only dependency and does not ship in the package. ([#42](https://github.com/code-rabi/toolception/pull/42))
+
+### Documentation
+
+- The README and the intent nodes (`AGENTS.md`) now describe the per-client model correctly: in STATIC mode every client gets its own server from `createServer` with the startup toolsets loaded for that client, loaders run again for each connecting client with that client's merged context, and the startup `createServer` call produces a base server used only to validate the catalog and serve `/tools`. The install commands list the peer dependencies and the MCP client package. ([#40](https://github.com/code-rabi/toolception/pull/40), [#41](https://github.com/code-rabi/toolception/pull/41), [#42](https://github.com/code-rabi/toolception/pull/42))
 
 ## [0.9.0]
 
