@@ -82,7 +82,7 @@ Toolception addresses this by grouping tools into toolsets and letting you expos
 npm i toolception @modelcontextprotocol/server @modelcontextprotocol/node fastify zod
 ```
 
-Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ and pnpm 8+ install missing peers automatically, Yarn and `--legacy-peer-deps` do not; list them in your own `package.json` either way). Releases after 0.10.0 need Node.js 26.15.1 or later (0.10.0 needs 25.3.0).
+Toolception 0.9 is built on MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) and needs Zod 4 (`zod` ^4.6.7); Zod 3 schemas are rejected. `@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `fastify` and `zod` are peer dependencies: your app installs them, so it controls their versions and shares one copy of each with toolception (npm 7+ and pnpm 8+ install missing peers automatically, Yarn and `--legacy-peer-deps` do not; list them in your own `package.json` either way). Toolception 0.11.0 and later need Node.js 26.15.1 or later (0.10.0 needs 25.3.0).
 
 ### Step 2: Import Toolception
 

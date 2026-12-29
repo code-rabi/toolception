@@ -4,7 +4,7 @@ All notable changes to `toolception` are listed here. Versions follow [semver](h
 
 Releases before 0.7.0 are described in [GitHub Releases](https://github.com/code-rabi/toolception/releases).
 
-## [Unreleased]
+## [0.11.0]
 
 ### Breaking
 
