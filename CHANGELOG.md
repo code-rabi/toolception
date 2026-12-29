@@ -12,7 +12,7 @@ Releases before 0.7.0 are described in [GitHub Releases](https://github.com/code
 
 ### Fixed
 
-- Dependency advisories: the lockfile moves `vite` to 7.3.8 and `hono` to 4.13.28, and drops unused optional entries that carried the `minimatch` and `semver` findings. All of these are development dependencies and do not ship in the package.
+- Dependency advisories in this repository's lockfile: `vite` moves to 7.3.8, `hono` to 4.13.28 and `semver` to 7.8.6, and unused optional entries that carried the `minimatch` finding are dropped. The package bundles none of these. Apps still get `hono` and `semver` through the `@modelcontextprotocol/node` and `fastify` peers, and this lockfile does not affect them, so update your own.
 
 ## [0.10.0]
 
