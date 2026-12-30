@@ -63,4 +63,4 @@ Tests use Vitest with in-memory mocks. Key patterns:
 - Vite for bundling (`vite.config.ts`)
 - vite-plugin-dts for TypeScript declarations
 - ESM-only output (`"type": "module"`)
-- Node.js >= 25.3.0 required (`engines`). CI and the release workflow run on Node 26, because vitest 5 supports `^22.12 || ^24 || >=26` and not Node 25
+- Node.js >= 26.15.1 required (`engines`), the first Node 26 with the fix for CVE-2026-143945. CI and the release workflow run on `^26.15.1`

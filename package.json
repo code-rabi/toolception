@@ -1,6 +1,6 @@
 {
   "name": "toolception",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": false,
   "type": "module",
   "main": "dist/index.js",
@@ -48,7 +48,7 @@
     "zod": "^4.6.7"
   },
   "engines": {
-    "node": ">=25.3.0"
+    "node": ">=26.15.1"
   },
   "license": "Apache-2.0",
   "description": "Dynamic MCP server toolkit for runtime toolset management with Fastify transport and meta-tools",

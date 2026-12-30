@@ -4,6 +4,16 @@ All notable changes to `toolception` are listed here. Versions follow [semver](h
 
 Releases before 0.7.0 are described in [GitHub Releases](https://github.com/code-rabi/toolception/releases).
 
+## [0.11.0]
+
+### Breaking
+
+- Node.js 26.15.1 or later is now required (was 25.3.0). Node 25 reached end of life on 2026-06-01, and Node 26 before 26.15.1 has a critical `JSON.parse` flaw ([CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)).
+
+### Fixed
+
+- Dependency advisories in this repository's lockfile: `vite` moves to 7.3.8, `hono` to 4.13.28 and `semver` to 7.8.6, and unused optional entries that carried the `minimatch` finding are dropped. The package bundles none of these. Apps still get `hono` and `semver` through the `@modelcontextprotocol/node` and `fastify` peers, and this lockfile does not affect them, so update your own.
+
 ## [0.10.0]
 
 ### Breaking
